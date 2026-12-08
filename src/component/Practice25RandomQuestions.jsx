@@ -45,6 +45,33 @@ function Practice25RandomQuestions() {
         }));
     };
 
+    useEffect(() => {
+    if (!submitted || quizQuestions.length === 0) return;
+
+    const historyItem = {
+        id: Date.now(),
+        date: new Date().toLocaleString('vi-VN'),
+        correct: correctAnswer,
+        total: quizQuestions.length,
+        details: quizQuestions.map((q, idx) => {
+            const qId = q.id ?? idx;
+            const answerKey = NUM_TO_KEY[q.correctAnswer] || q.correctAnswer;
+            const chosenKey = userAnswer[qId] || null;
+            return {
+            qId,
+            question: q.question,
+            options: q.options || {},
+            chosenKey,
+            answerKey,
+            isCorrect: chosenKey === answerKey,
+            };
+        }),
+        };
+
+        const existing = JSON.parse(localStorage.getItem('gplx_history') || '[]');
+        localStorage.setItem('gplx_history', JSON.stringify([historyItem, ...existing]));
+    }, [submitted]);
+
     const correctAnswer = quizQuestions.reduce((score, q, idx) => {
         const qId = q.id ?? idx;
         const answerKey = NUM_TO_KEY[q.correctAnswer] || q.correctAnswer;

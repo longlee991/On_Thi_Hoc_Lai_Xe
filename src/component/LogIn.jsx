@@ -18,6 +18,7 @@ function LogIn() {
             const foundAccount = accounts.find((a) => a.username === username && a.password === password);
 
             if(foundAccount){
+                localStorage.setItem('user', JSON.stringify(foundAccount));
                 if(foundAccount.role === 'admin'){
                     navigate('/homeadmin');
                 }else if(foundAccount.role === 'user'){
